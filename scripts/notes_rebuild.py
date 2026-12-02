@@ -151,13 +151,27 @@ for fid, d in docs.items():
     link = f"https://docs.google.com/document/d/{fid}"
     if d["kind"] in ("screening_doc", "candidate_screening", "candidate_call"):
         tid = file_cand.get(fid)
+        if not tid:                                   # person imported later (e.g. via Loxo): exact unique full-name match
+            nm = norm(d.get("title") or "").split()
+            if d["kind"] == "screening_doc" and len(nm) >= 2:
+                hits = [c["id"] for c in cands.values() if norm(f"{c['first']} {c['last']}").split()[:1] == nm[:1] and norm(f"{c['first']} {c['last']}").split()[-1:] == nm[-1:]]
+                if len(hits) == 1: tid = hits[0]
         if not tid: review.append({"source": src, "file": fid, "why": f"no matching candidate in Spott: {d['title']}"}); continue
         add("candidate", tid, date, "Screening call note", src, text, link, ref=f"dr:{fid}")
     else:  # client_doc / client_or_bd
         t = d.get("title") or ""
-        m = re.search(r"\(([^)]+)\)\s*[–-]", t) or re.search(r"\s[-–]\s(.+)$", t) or re.search(r"&\s*\w+\s*\(([^)]+)\)", t)
-        co = (m.group(1) if m else "").split("–")[0].strip()
-        tid = by_co.get(cnorm(co))
+        segs = [x.strip() for x in re.split(r"\s[-–]\s|[()&:]|\bat\b", re.sub(r"–\s*\d{4}/.*$", "", t)) if x.strip()]
+        names = {norm(f"{c['first']} {c['last']}") for c in cands.values()}
+        tid = None
+        if not any(norm(x) in names and len(norm(x).split()) >= 2 for x in segs):      # "Andrew Hendricks - Sphere" is a candidate doc
+            for x in segs + [w for x in segs for w in x.split()]:
+                if len(cnorm(x)) >= 3 and cnorm(x) in by_co: tid = by_co[cnorm(x)]; break
+        NEWCO = {"Doodle": "Doodle", "Open (YC24)": "Open", "Carv": "Carv", "In-Parallel": "In-Parallel", "Qevlar AI": "Qevlar AI",
+                 "Joachim - Two": "Two", "Avrios": "Avrios", "Reonic": "Reonic", "at Planet": "Planet", "Paligo": "Paligo", "Alasco": "Alasco", "Zaro": "Zaro"}
+        if not tid and t.startswith("Tobias - Country Execs"): tid = by_co.get(cnorm("light.inc")) or by_co.get(cnorm("Light"))
+        if not tid:
+            nc = next((v for k, v in NEWCO.items() if k in t), None)
+            if nc: tid = "NEW:" + nc
         if not tid: review.append({"source": src, "file": fid, "why": f"client note, company not matched: {t}"}); continue
         add("client", tid, date, "Client call note", src, text, link, ref=f"dr:{fid}")
 
@@ -204,10 +218,16 @@ def call(m, p, b=None):
             raise RuntimeError(f"{m} {p} -> {e.code} {e.read()[:200].decode(errors='ignore')}")
 clog = f"{OUT}/created.jsonl"; dlog = f"{OUT}/deleted.jsonl"
 made = {json.loads(l)["ref"] + "|" + json.loads(l)["target_id"] for l in open(clog) if json.loads(l)["status"] == "ok"} if os.path.exists(clog) else set()
-fh = open(clog, "a"); ok = err = 0
+fh = open(clog, "a"); ok = err = 0; newco = {}
 for n in final:
     key = (n["ref"] or n["title"]) + "|" + n["target_id"]
     if key in made: continue
+    if n["target_id"].startswith("NEW:"):                 # company first seen in a client doc: create as Prospect
+        nm_ = n["target_id"][4:]
+        if nm_ not in newco:
+            newco[nm_] = call("POST", "/clients", {"name": nm_, "description": "", "domain": None, "foundedYear": None, "industry": None, "size": None, "specialties": []}).get("id")
+            call("PATCH", f"/clients/{newco[nm_]}", {"stageId": "1e38b262-b0a5-4440-bde6-b80114a558c5"})
+        n = dict(n, target_id=newco[nm_])
     links = [{"entityType": n["target_type"], "entityId": n["target_id"]}] + [{"entityType": t, "entityId": i} for t, i in n["extra_links"]]
     st, msg = "ok", ""
     try: call("POST", "/notes", {"title": n["title"], "content": to_html(n["text"], n["link"]), "links": links})
