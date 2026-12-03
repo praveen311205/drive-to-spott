@@ -112,7 +112,10 @@ def plan_one(cid, r, ex):
     def put(lab, val, shown):
         cur = ex.get(F(lab))
         if blank(cur): at.append({"attributeDefinitionId": F(lab), "value": val}); return shown
-        if str(cur).lower() != str(shown).lower(): conf.append((lab, cur, shown, (r.get("evidence") or {}).get(lab.lower().replace(" ", "_"), "")))
+        try: same = float(cur) == float(shown)
+        except (TypeError, ValueError): same = str(cur).lower() == str(shown).lower() or (isinstance(cur, list) and sorted(cur) == sorted(shown if isinstance(shown, list) else [shown]))
+        if lab == "Notice period" and cur == "Other": at.append({"attributeDefinitionId": F(lab), "value": val}); return shown
+        if not same: conf.append((lab, cur, shown, (r.get("evidence") or {}).get(lab.lower().replace(" ", "_"), "")))
     age = (time.mktime(time.strptime(TODAY, "%Y-%m-%d")) - time.mktime(time.strptime((r.get("as_of") or "2000-01-01")[:10], "%Y-%m-%d"))) / 86400
     fresh = [("status", "Status")] if age <= 180 else []          # a status from an old call says little about today
     for k, lab in [("function", "Function"), ("seniority", "Seniority"), ("notice_period", "Notice period"), ("work_rights", "Work rights"),
