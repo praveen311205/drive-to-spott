@@ -121,6 +121,9 @@ def plan_one(cid, r, ex):
     cur_cur = ex.get(F("Currency")); cu = pick("Currency", r.get("currency"))
     evc = " ".join(str((r.get("evidence") or {}).get(k, "")) for k in ("currency", "base", "ote")).lower()
     if re.search(r"assum|infer|not stated|location", evc): cu = None       # currency was guessed, not said: leave for a human
+    try: bad = r.get("base") and r.get("ote") and float(r["base"]) > float(r["ote"])
+    except (TypeError, ValueError): bad = True
+    if bad: conf.append(("Base/OTE", "", f"base {r.get('base')} > ote {r.get('ote')}", "base above OTE: not written")); cu = None
     if (r.get("base") or r.get("ote")) and cu:
         if blank(cur_cur) or cur_cur == cu:
             if blank(cur_cur): at.append({"attributeDefinitionId": F("Currency"), "value": {"viewType": "customSelect", "select": cu}})
