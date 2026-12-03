@@ -109,8 +109,10 @@ def plan_one(cid, r, ex):
         cur = ex.get(F(lab))
         if blank(cur): at.append({"attributeDefinitionId": F(lab), "value": val}); return shown
         if str(cur).lower() != str(shown).lower(): conf.append((lab, cur, shown, (r.get("evidence") or {}).get(lab.lower().replace(" ", "_"), "")))
-    for k, lab in (("function", "Function"), ("seniority", "Seniority"), ("notice_period", "Notice period"), ("work_rights", "Work rights"),
-                   ("work_setup", "Work setup"), ("status", "Status")):
+    age = (time.mktime(time.strptime(TODAY, "%Y-%m-%d")) - time.mktime(time.strptime((r.get("as_of") or "2000-01-01")[:10], "%Y-%m-%d"))) / 86400
+    fresh = [("status", "Status")] if age <= 180 else []          # a status from an old call says little about today
+    for k, lab in [("function", "Function"), ("seniority", "Seniority"), ("notice_period", "Notice period"), ("work_rights", "Work rights"),
+                   ("work_setup", "Work setup")] + fresh:
         o = pick(lab, r.get(k))
         if o: put(lab, {"viewType": "customSelect", "select": o}, o)
     for k, lab in (("segment_sold_to", "Segment sold to"), ("sector_sold_to", "Sector sold to")):
@@ -131,7 +133,7 @@ def plan_one(cid, r, ex):
     if r.get("rip_and_replace") is True:
         put("Rip-and-replace", {"viewType": "customCheckbox", "checked": True}, True)
         if r.get("rip_and_replace_incumbent"): put("Rip-and-replace incumbent", {"viewType": "customText", "text": r["rip_and_replace_incumbent"][:300]}, r["rip_and_replace_incumbent"][:300])
-    if r.get("next_step") and blank(ex.get(F("Next step"))):
+    if r.get("next_step") and age <= 90 and blank(ex.get(F("Next step"))):
         at.append({"attributeDefinitionId": F("Next step"), "value": {"viewType": "customText", "text": r["next_step"][:500]}})
     src = pick("Source", r.get("source")); cur_s = ex.get(F("Source"))
     if src and (blank(cur_s) or (src in STRONG and cur_s in ("LinkedIn outreach", "Other", "Drive import"))):
