@@ -119,6 +119,8 @@ def plan_one(cid, r, ex):
         vs = [o for o in (pick(lab, v) for v in r.get(k) or []) if o]
         if vs: put(lab, {"viewType": "customMultiSelect", "multiSelect": vs}, vs)
     cur_cur = ex.get(F("Currency")); cu = pick("Currency", r.get("currency"))
+    evc = " ".join(str((r.get("evidence") or {}).get(k, "")) for k in ("currency", "base", "ote")).lower()
+    if re.search(r"assum|infer|not stated|location", evc): cu = None       # currency was guessed, not said: leave for a human
     if (r.get("base") or r.get("ote")) and cu:
         if blank(cur_cur) or cur_cur == cu:
             if blank(cur_cur): at.append({"attributeDefinitionId": F("Currency"), "value": {"viewType": "customSelect", "select": cu}})

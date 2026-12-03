@@ -44,6 +44,10 @@ make sure every line is valid JSON). If the output file already exists, skip can
 - `base`, `ote`: plain annual numbers of their CURRENT package (e.g. 85000), in `currency` (EUR, GBP, USD, CHF, SEK,
   DKK, NOK, PLN). "85k base, 170k OTE" → base 85000, ote 170000. "50/50 split on 80k base" → ote 160000. If only a
   desired/expected package is given, put it in `evidence.desired_comp` and leave base/ote null. Monthly → ×12.
+  Never assume a currency from location or context: if the note states no currency (£, €, $, EUR, GBP, ...),
+  leave currency null and keep the figures in `evidence.comp_no_currency`.
+- If a record's notes are clearly about someone else (e.g. the person is the interviewer, not the candidate), leave
+  all fields null and put `"review": "<why>"` in evidence.
 - `notice_period`: one of Immediate, 2 weeks, 1 month, 2 months, 3 months, 6 months, Other.
 - `work_rights`: one of EU citizen, UK right to work, US right to work, Needs sponsorship.
 - `work_setup` (what they want or have): Remote, Hybrid, Office. `location`: city, country they live in.
