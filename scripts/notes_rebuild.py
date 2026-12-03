@@ -171,7 +171,7 @@ for fid, d in docs.items():
         if not tid and t.startswith("Tobias - Country Execs"): tid = by_co.get(cnorm("light.inc")) or by_co.get(cnorm("Light"))
         if not tid:
             nc = next((v for k, v in NEWCO.items() if k in t), None)
-            if nc: tid = "NEW:" + nc
+            if nc: review.append({"source": src, "file": fid, "why": f"client note, company not in Spott (not created): {nc}"}); continue
         if not tid: review.append({"source": src, "file": fid, "why": f"client note, company not matched: {t}"}); continue
         add("client", tid, date, "Client call note", src, text, link, ref=f"dr:{fid}")
 
@@ -191,6 +191,11 @@ OLD = re.compile(r"^\d{4}-\d{2}-\d{2} – (Metaview|Loxo|call|Doc|Metaview \(cli
 dele = [n for n in (json.loads(l) for l in open(f"{S}/notes_inventory.jsonl"))
         if OLD.match(n.get("title") or "") and n.get("author") == "Praveen Senthil" and (n.get("created") or "") >= "2026-11-24"]
 
+have = {(n["target_id"], n["date"]) for n in final} | {(i, n["date"]) for n in final for t, i in n["extra_links"]}
+kept = [d for d in dele if not any((i, d["title"][:10]) in have for t, i in d["links"])]
+dele = [d for d in dele if d not in kept]           # only delete a summary when a full-text note replaces it (same record, same day)
+with open(f"{OUT}/kept_old.jsonl", "w") as fh:
+    for n in kept: fh.write(json.dumps(n) + "\n")
 with open(f"{OUT}/new_notes.jsonl", "w") as fh:
     for n in final: fh.write(json.dumps(n) + "\n")
 with open(f"{OUT}/delete_list.jsonl", "w") as fh:
@@ -199,7 +204,7 @@ with open(f"{OUT}/review.jsonl", "w") as fh:
     for r in review: fh.write(json.dumps(r) + "\n")
 c = collections.Counter(f"{n['target_type']}: {n['label']} ({n['source']})" for n in final)
 print("NEW NOTES", len(final)); [print(f"  {v:5}  {k}") for k, v in sorted(c.items(), key=lambda x: -x[1])]
-print("OLD NOTES TO DELETE", len(dele), dict(collections.Counter(re.sub(r"^\S+ – ", "", n["title"]) for n in dele)))
+print("OLD KEPT (no replacement)", len(kept)); print("OLD NOTES TO DELETE", len(dele), dict(collections.Counter(re.sub(r"^\S+ – ", "", n["title"]) for n in dele)))
 print("REVIEW", len(review), dict(collections.Counter(r["why"].split(":")[0] for r in review)))
 print("records touched", len({(n['target_type'], n['target_id']) for n in final}), "| longest note chars", max(len(n["text"]) for n in final))
 
