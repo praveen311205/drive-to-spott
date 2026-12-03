@@ -150,6 +150,19 @@ def plan_one(cid, r, ex):
     elif src and cur_s != src: conf.append(("Source", cur_s, src, (r.get("evidence") or {}).get("source", "")))
     return at, conf
 
+if MODE == "plan":                       # human lists: misattached / duplicate / odd records, and pay without currency
+    with open(f"{E}/review.csv", "w") as fh:
+        w = csv.writer(fh); w.writerow(["candidate", "id", "what to check"])
+        for cid, r in ext.items():
+            ev = r.get("evidence") or {}
+            for k, v in ev.items():
+                if k in ("review", "possible_duplicate") or "conflict" in k: w.writerow([r.get("name"), cid, f"{k}: {v}"])
+    with open(f"{E}/pay_to_fill.csv", "w") as fh:
+        w = csv.writer(fh); w.writerow(["candidate", "id", "what the call said"])
+        for cid, r in ext.items():
+            ev = r.get("evidence") or {}
+            t = "; ".join(f"{k}: {v}" for k, v in ev.items() if k in ("comp_no_currency", "comp_unclear", "comp_ambiguous", "comp"))
+            if t and not r.get("currency"): w.writerow([r.get("name"), cid, t])
 if MODE in ("plan", "apply"):
     ids = sorted(set(ext) | {c for c in pipes if pipes[c]})
     ids = [i for i in ids if i in C]
