@@ -224,9 +224,15 @@ def call(m, p, b=None):
 clog = f"{OUT}/created.jsonl"; dlog = f"{OUT}/deleted.jsonl"
 made = {json.loads(l)["ref"] + "|" + json.loads(l)["target_id"] for l in open(clog) if json.loads(l)["status"] == "ok"} if os.path.exists(clog) else set()
 fh = open(clog, "a"); ok = err = 0; newco = {}
+REMAP = {k: v[0] for k, v in json.load(open(f"{OUT}/remap.json")).items()} if os.path.exists(f"{OUT}/remap.json") else {}   # records merged away by hand
+HOLD = {"01a21320-71a2-74d4-be44-f91a076db3bf"}       # Sam Kenney: record deleted, survivor unclear -> review
 for n in final:
     key = (n["ref"] or n["title"]) + "|" + n["target_id"]
     if key in made: continue
+    if n["target_id"] in HOLD: continue
+    if n["target_id"] in REMAP:
+        n = dict(n, target_id=REMAP[n["target_id"]])
+        if (n["ref"] or n["title"]) + "|" + n["target_id"] in made: continue
     if n["target_id"].startswith("NEW:"):                 # company first seen in a client doc: create as Prospect
         nm_ = n["target_id"][4:]
         if nm_ not in newco:
