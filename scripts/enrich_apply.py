@@ -38,14 +38,18 @@ def lang(v):
 STRONG = {"Referral", "Inbound application", "Event"}
 
 # ---------- inputs ----------
-ext = {}
+ext = {}; rejected = []
+IDX = json.load(open(f"{E}/index.json"))
 for f in sorted(glob.glob(f"{E}/out/b_*.jsonl")):
+    allowed = set(IDX.get(os.path.basename(f)[:-6], []))
     for l in open(f):
         l = l.strip()
         if not l: continue
         try: r = json.loads(l)
         except ValueError: continue
-        if r.get("id"): ext[r["id"]] = r
+        if r.get("id") in allowed: ext[r["id"]] = r           # only ids that were really in that batch (guards typos)
+        else: rejected.append((f, r.get("id"), r.get("name")))
+if rejected: print("REJECTED extracted lines (unknown id):", rejected)
 remap = {k: v[0] for k, v in json.load(open(f"{S}/notes_rebuild/remap.json")).items()}
 C = {c["id"]: c for c in map(json.loads, open(f"{S}/spott_candidates.jsonl"))}
 lx = {}
