@@ -59,3 +59,10 @@
   created in the Metaview workspace (delete when done). 1,234 calls categorised; applied with scripts/metaview_apply.py:
   628 candidate calls matched (775 notes), 183 new candidates, 86 company calls (55 matched, 31 new Prospects), sources
   44 Referral / 29 Inbound / 5 Event / 26 LinkedIn / 60 Other. Review: 166 first-name-only, 20 unidentified, 24 >24m, 4 no company.
+
+## 2026-12-06 – call/notes enrichment (scripts/enrich_build.py, ENRICH_WORKER.md, PAY_WORKER.md, scripts/enrich_apply.py)
+- Notes rebuilt as full text (notes_rebuild.py): 1,975 created, 1,669 summaries deleted, 90 held (state/notes_rebuild/review.jsonl).
+- 1,140 candidates' calls/notes extracted (state/enrich/out). Applied: 2,637 field values on 972 candidates; call wins for
+  Seniority/Function; currency stated on call else from location; 739 "Relationship history" notes (859 processes),
+  452 old "Loxo pipeline" notes removed. 314 remaining conflicts in state/enrich/conflicts_final.csv.
+- Open: fields for Willing to relocate / Location / Expected pay (need creating in Spott first); review.csv (105).
