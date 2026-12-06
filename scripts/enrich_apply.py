@@ -50,6 +50,41 @@ for f in sorted(glob.glob(f"{E}/out/b_*.jsonl")):
         if r.get("id") in allowed: ext[r["id"]] = r           # only ids that were really in that batch (guards typos)
         else: rejected.append((f, r.get("id"), r.get("name")))
 if rejected: print("REJECTED extracted lines (unknown id):", rejected)
+# pay figures parsed from the evidence (PAY_WORKER.md); currency from the stated one, else from where they are based
+EURO = ("germany", "deutschland", "france", "netherlands", "holland", "belgium", "spain", "italy", "portugal", "ireland", "austria",
+        "finland", "greece", "luxembourg", "estonia", "latvia", "lithuania", "slovakia", "slovenia", "croatia", "malta", "cyprus",
+        "berlin", "munich", "münchen", "hamburg", "frankfurt", "cologne", "köln", "düsseldorf", "stuttgart", "paris", "lyon",
+        "amsterdam", "rotterdam", "utrecht", "the hague", "eindhoven", "brussels", "antwerp", "ghent", "madrid", "barcelona", "valencia",
+        "milan", "rome", "turin", "lisbon", "porto", "dublin", "vienna", "helsinki", "athens", "tallinn", "riga", "vilnius", "nice",
+        "marseille", "toulouse", "bordeaux", "lille", "nantes")
+LOCCUR = [(("switzerland", "zurich", "zürich", "geneva", "basel", "lausanne", "bern", "zug"), "CHF"),
+          (("united kingdom", " uk", "uk,", "england", "scotland", "wales", "london", "manchester", "edinburgh", "bristol", "birmingham",
+            "leeds", "glasgow", "cambridge", "oxford", "midlands"), "GBP"),
+          (("united states", " usa", " us", "new york", "san francisco", "boston", "austin", "chicago", "seattle", "los angeles",
+            "denver", "miami", "atlanta"), "USD"),
+          (("sweden", "stockholm", "gothenburg", "malmö", "malmo"), "SEK"), (("denmark", "copenhagen", "aarhus"), "DKK"),
+          (("norway", "oslo"), "NOK"), (("poland", "warsaw", "krakow", "kraków", "wroclaw"), "PLN"), (EURO, "EUR")]
+def loc_currency(loc):
+    l = " " + (loc or "").lower().replace("(", " ").replace(")", " ") + " "
+    if not loc: return None
+    for keys, c in LOCCUR:
+        if any(k in l for k in keys): return c
+    return None
+PAYP = f"{E}/pay/out.jsonl"
+if os.path.exists(PAYP):
+    for l in open(PAYP):
+        try: p = json.loads(l)
+        except ValueError: continue
+        r = ext.get(p.get("id"))
+        if not r: continue
+        if not r.get("base") and p.get("base"): r["base"] = p["base"]
+        if not r.get("ote") and p.get("ote"): r["ote"] = p["ote"]
+        r["currency_stated"] = p.get("currency_stated") or (r.get("currency") if not re.search(r"assum|infer|not stated|location",
+                               " ".join(str((r.get("evidence") or {}).get(k, "")) for k in ("currency", "base", "ote")).lower()) else None)
+for r in ext.values():
+    if "currency_stated" not in r: r["currency_stated"] = r.get("currency")
+    r["currency_from"] = "call" if r["currency_stated"] else ("location" if loc_currency(r.get("location")) else None)
+    r["currency"] = r["currency_stated"] or loc_currency(r.get("location"))
 remap = {k: v[0] for k, v in json.load(open(f"{S}/notes_rebuild/remap.json")).items()}
 C = {c["id"]: c for c in map(json.loads, open(f"{S}/spott_candidates.jsonl"))}
 lx = {}
@@ -104,6 +139,7 @@ def existing_vals(rec):
         v = x.get("value") or {}
         ex[x["attributeDefinitionId"]] = v.get("select") or v.get("multiSelect") or v.get("number") or v.get("date") or v.get("text") or v.get("checked")
     return ex
+CALL_WINS = {"Seniority", "Function"}     # Praveen: the call wins over the title-based guess
 def blank(v): return v in (None, "", [], False, "Unknown", ["Unknown"])
 
 def plan_one(cid, r, ex):
@@ -111,7 +147,7 @@ def plan_one(cid, r, ex):
     def F(lab): return defs[lab]["id"]
     def put(lab, val, shown):
         cur = ex.get(F(lab))
-        if blank(cur): at.append({"attributeDefinitionId": F(lab), "value": val}); return shown
+        if blank(cur) or (lab in CALL_WINS and cur != shown): at.append({"attributeDefinitionId": F(lab), "value": val}); return shown
         try: same = float(cur) == float(shown)
         except (TypeError, ValueError): same = str(cur).lower() == str(shown).lower() or (isinstance(cur, list) and sorted(cur) == sorted(shown if isinstance(shown, list) else [shown]))
         if lab == "Notice period" and cur == "Other": at.append({"attributeDefinitionId": F(lab), "value": val}); return shown
@@ -126,8 +162,7 @@ def plan_one(cid, r, ex):
         vs = [o for o in (pick(lab, v) for v in r.get(k) or []) if o]
         if vs: put(lab, {"viewType": "customMultiSelect", "multiSelect": vs}, vs)
     cur_cur = ex.get(F("Currency")); cu = pick("Currency", r.get("currency"))
-    evc = " ".join(str((r.get("evidence") or {}).get(k, "")) for k in ("currency", "base", "ote")).lower()
-    if re.search(r"assum|infer|not stated|location", evc): cu = None       # currency was guessed, not said: leave for a human
+    # currency: stated on the call, else from where they are based (set when loading)
     try: bad = r.get("base") and r.get("ote") and float(r["base"]) > float(r["ote"])
     except (TypeError, ValueError): bad = True
     if bad: conf.append(("Base/OTE", "", f"base {r.get('base')} > ote {r.get('ote')}", "base above OTE: not written")); cu = None
