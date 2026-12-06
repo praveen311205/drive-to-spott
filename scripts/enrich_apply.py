@@ -172,7 +172,7 @@ def plan_one(cid, r, ex):
             for k, lab in (("base", "Base"), ("ote", "OTE")):
                 try: v = float(r.get(k)) if r.get(k) else None
                 except (TypeError, ValueError): v = None
-                if v and 5000 <= v <= 2000000: put(lab, {"viewType": "customNumber", "number": v}, v)
+                if v and (20000 <= v <= 400000 if lab == "Base" else 20000 <= v <= 1200000): put(lab, {"viewType": "customNumber", "number": v}, v)
         else: conf.append(("Currency", cur_cur, cu, f"base {r.get('base')} ote {r.get('ote')} as of {r.get('comp_as_of')}"))
     langs = [lang(v) for v in r.get("languages") or [] if v]
     cur_l = [x for x in (ex.get(F("Language")) or []) if x]; add = [l for l in dict.fromkeys(langs) if l not in cur_l]
