@@ -66,3 +66,5 @@
   Seniority/Function; currency stated on call else from location; 739 "Relationship history" notes (859 processes),
   452 old "Loxo pipeline" notes removed. 314 remaining conflicts in state/enrich/conflicts_final.csv.
 - Open: fields for Willing to relocate / Location / Expected pay (need creating in Spott first); review.csv (105).
+- 2026-12-08 Loxo jobs/pipelines (scripts/loxo_jobs.py): 26 Spott jobs, 447 applications at the furthest Loxo stage,
+  22 marked rejected, 4 hires at Offer (placements not created), 36 links for people not in Spott. Log state/loxo/jobs_log.jsonl.
