@@ -77,3 +77,14 @@
   (LinkedIn outreach → sourcing, Inbound application → inbound_spontaneous_application, Referral/Event/Other → manual);
   70 Chrome-extension records with an empty Source got "LinkedIn outreach". 2 maildrop records with no evidence left as is.
 - Records with built-in "manual"/"CV parse" (no channel claim) were not touched.
+
+## 2026-12-10 – Approved clean-ups
+- Deleted 64 unattached test notes from 11 Nov (CSV import test, tags "DUMMY"; log state/dummy_notes_deleted.jsonl).
+  2 unattached "Intake" notes from the same test left in place.
+- Conflicts (315): call value written where the call is newer than the Spott value's source (124, incl. Segment/Sector
+  that came from CV inference; Status only if the call is <6 months old); 83 kept (Spott newer); 108 to review
+  (no date for the Spott value or the call). Log state/enrich/conflicts_resolved.jsonl.
+- Placements created (contingent, no fee, placed by Navin): Moritz Krah & Alice Meier (Choco), Natalie Schleiz (Oper),
+  Sam Landsberg (Light). Log state/loxo/placements_log.jsonl.
+- Company mismatch (116): 66 confirmed Spott-correct (spelling variants, moved on after the call); 50 to review.
+- Review workbook: state/review/spott_review_2026-12-10.xlsx.
