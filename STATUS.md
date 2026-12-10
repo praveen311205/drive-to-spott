@@ -88,3 +88,13 @@
   Sam Landsberg (Light). Log state/loxo/placements_log.jsonl.
 - Company mismatch (116): 66 confirmed Spott-correct (spelling variants, moved on after the call); 50 to review.
 - Review workbook: state/review/spott_review_2026-12-10.xlsx.
+
+## 2026-12-10 – Praveen's review decisions (duplicates, company mismatch)
+- Work history synced from LinkedIn (via Exa): Ludymilla Xavier → TrustInSoft, Romain Duboc → Akur8 + Notch (LinkedIn URL
+  fixed to /in/dubocromain), Matthieu Faugere → AD Education (freelance). Stefano Girardi, Jeremy Zerbib, Guillaume Fontaine: Spott kept.
+- 4 candidates were hidden because they are also client contacts (visibleIfClientContact=false): Guillaume Fontaine,
+  Mark Lépine, Will Hale, Paul Medioni → made visible. 258 other hidden records are genuine client contacts.
+- Removed wrong client emails: todd@pivotapp.ai (Connor Nolan), coline@pivotapp.ai (Isabella Tasiopoulos).
+- Sam Farrington's 2026-09-14 screening note moved off Sam Kenney-Herbert (full text posted on Farrington, 2 summaries deleted).
+- Deleted candidates Nicu Test and Praveen Senthil (as instructed).
+- Log: state/review_decisions_applied.jsonl. LinkedIn check of the other 44 mismatches running.
