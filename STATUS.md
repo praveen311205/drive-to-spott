@@ -68,3 +68,12 @@
 - Open: fields for Willing to relocate / Location / Expected pay (need creating in Spott first); review.csv (105).
 - 2026-12-08 Loxo jobs/pipelines (scripts/loxo_jobs.py): 26 Spott jobs, 447 applications at the furthest Loxo stage,
   22 marked rejected, 4 hires at Offer (placements not created), 36 links for people not in Spott. Log state/loxo/jobs_log.jsonl.
+
+## 2026-12-10 – Source field discrepancy
+- Spott has two source fields: the built-in "acquisition source" (how the record entered Spott: Chrome extension,
+  CV parse, manual, maildrop) and our custom "Source" (original channel). Records added via the LinkedIn Chrome
+  extension showed a LinkedIn/inbound built-in source next to a different custom Source.
+- Fixed 80 records (log state/source_native_fix.jsonl): built-in source set to match the custom Source
+  (LinkedIn outreach → sourcing, Inbound application → inbound_spontaneous_application, Referral/Event/Other → manual);
+  70 Chrome-extension records with an empty Source got "LinkedIn outreach". 2 maildrop records with no evidence left as is.
+- Records with built-in "manual"/"CV parse" (no channel claim) were not touched.
