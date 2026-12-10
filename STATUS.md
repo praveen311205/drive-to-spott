@@ -98,3 +98,6 @@
 - Sam Farrington's 2026-09-14 screening note moved off Sam Kenney-Herbert (full text posted on Farrington, 2 summaries deleted).
 - Deleted candidates Nicu Test and Praveen Senthil (as instructed).
 - Log: state/review_decisions_applied.jsonl. LinkedIn check of the other 44 mismatches running.
+- LinkedIn sync (approved): 26 candidates' work history updated from LinkedIn (old Spott job ended at LinkedIn's
+  date, newer jobs added); LinkedIn links fixed for Dennis Heiken, Benedikt Beyer, John M. Ward. Karl Pairault, Daniel
+  Schröder (no dates) and 8 not-found left as is. Log state/linkedin_sync_log.jsonl; review file state/review/linkedin_company_check.csv.
