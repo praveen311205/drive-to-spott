@@ -112,3 +112,5 @@
   left out, as decided). Company from email domain (Satispay, Choco, STOKR, Lovable — Lovable created as a company) or
   LinkedIn at the time (Cognigy, Parloa, Perfood). Each has one "Email history (Loxo)" note (date · direction · subject).
   scripts/loxo_contacts_extra.py, log state/loxo/contacts_extra_log.jsonl.
+- 2026-12-14: At Praveen's request, removed Sam Landsberg's application (Offer stage) and its placement from the Light
+  "Account Executive" job. That search is ongoing. Don't add placements or move applications to Offer without asking first.
