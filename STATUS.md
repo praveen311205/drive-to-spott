@@ -108,3 +108,7 @@
   29 full-text Loxo notes (deduped against existing), 1 CV (Nicolas Ménier). 3 new pipeline entries via loxo_jobs.py
   (2 others already existed). Logs: state/loxo/namematch_log.jsonl, import_log_namematch.jsonl.
 - Loxo still not in Spott: 249 'check with Navin' (all last active 2024), 25 contacts without a Loxo company, email history.
+- 2026-12-14: 10 Loxo contacts with email/outreach history added (25 had no Loxo company; the 15 without any activity
+  left out, as decided). Company from email domain (Satispay, Choco, STOKR, Lovable — Lovable created as a company) or
+  LinkedIn at the time (Cognigy, Parloa, Perfood). Each has one "Email history (Loxo)" note (date · direction · subject).
+  scripts/loxo_contacts_extra.py, log state/loxo/contacts_extra_log.jsonl.
