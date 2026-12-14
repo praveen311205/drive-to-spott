@@ -114,3 +114,7 @@
   scripts/loxo_contacts_extra.py, log state/loxo/contacts_extra_log.jsonl.
 - 2026-12-14: At Praveen's request, removed Sam Landsberg's application (Offer stage) and its placement from the Light
   "Account Executive" job. That search is ongoing. Don't add placements or move applications to Offer without asking first.
+- 2026-12-14: Renamed the 26 jobs created by the Loxo import with a "(Loxo archive)" suffix so they can't be mistaken for
+  live searches (e.g. Light "Account Executive" next to the live Light AE / Senior AE (London) role). Name only; stage,
+  team and applications unchanged. Log: state/loxo/jobs_rename_log.jsonl. Live jobs untouched. The 3 remaining Loxo
+  placements (Moritz Krah, Alice Meier, Natalie Schleiz) are left for Praveen and Nav to decide.
