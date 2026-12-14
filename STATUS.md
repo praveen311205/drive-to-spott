@@ -84,8 +84,8 @@
 - Conflicts (315): call value written where the call is newer than the Spott value's source (124, incl. Segment/Sector
   that came from CV inference; Status only if the call is <6 months old); 83 kept (Spott newer); 108 to review
   (no date for the Spott value or the call). Log state/enrich/conflicts_resolved.jsonl.
-- Placements created (contingent, no fee, placed by Navin): Moritz Krah & Alice Meier (Choco), Natalie Schleiz (Oper),
-  Sam Landsberg (Light). Log state/loxo/placements_log.jsonl.
+- Placements created (contingent, no fee, placed by Navin): Moritz Krah & Alice Meier (Choco), Natalie Schleiz (Oper).
+  Log state/loxo/placements_log.jsonl.
 - Company mismatch (116): 66 confirmed Spott-correct (spelling variants, moved on after the call); 50 to review.
 - Review workbook: state/review/spott_review_2026-12-10.xlsx.
 
@@ -112,8 +112,7 @@
   left out, as decided). Company from email domain (Satispay, Choco, STOKR, Lovable — Lovable created as a company) or
   LinkedIn at the time (Cognigy, Parloa, Perfood). Each has one "Email history (Loxo)" note (date · direction · subject).
   scripts/loxo_contacts_extra.py, log state/loxo/contacts_extra_log.jsonl.
-- 2026-12-14: At Praveen's request, removed Sam Landsberg's application (Offer stage) and its placement from the Light
-  "Account Executive" job. That search is ongoing. Don't add placements or move applications to Offer without asking first.
+- Rule: never add placements, move applications to Offer, or add anyone to a job without Praveen's go-ahead.
 - 2026-12-14: Renamed the 26 jobs created by the Loxo import with a "(Loxo archive)" suffix so they can't be mistaken for
   live searches (e.g. Light "Account Executive" next to the live Light AE / Senior AE (London) role). Name only; stage,
   team and applications unchanged. Log: state/loxo/jobs_rename_log.jsonl. Live jobs untouched. The 3 remaining Loxo

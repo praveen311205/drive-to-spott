@@ -9,6 +9,7 @@ Applications: every Loxo pipeline link -> application at the furthest stage the 
 Logs: state/loxo/jobs_log.jsonl (resumable). Plan: state/loxo/jobs_plan.json"""
 import json, os, re, sys, time, collections, urllib.request, urllib.parse
 S = os.path.join(os.path.dirname(__file__), "..", "state"); L = f"{S}/loxo"; MODE = sys.argv[1] if len(sys.argv) > 1 else "plan"
+SKIP_PEOPLE = {192000769}  # removed from pipelines at Praveen's request, 2026-12-14; never re-add
 API = "https://api.gospott.com"; NAVIN = "user_3LKSME63LBqHEQAVSj1tyQJCgyf"
 TEST = {"google", "lovable", "writer"}
 JOBSTAGE = {"Active": "open", "Hot": "open", "On Hold": "hold", "Inactive": "hold", "Filled": "filled", "Lost": "lost", "Closed": "closed"}
@@ -97,6 +98,7 @@ for p in P:
         emails = [e["value"].strip().lower() for e in p.get("emails") or [] if "@" in (e.get("value") or "")]
         cand = cand_of.get(p["id"]) or by_li.get(slug(p.get("linkedin_url"))) or next((by_em[e] for e in emails if e in by_em), None)
         if cand and cand not in live: cand = None
+        if p["id"] in SKIP_PEOPLE: continue
         rec = {"loxo_person": p["id"], "name": p.get("name"), "loxo_job": cj["id"], "candidate_id": cand, "stage": RANK_STAGE[rank],
                "hired": rank == 7, "rejected": rejected and rank < 7, "first": evs[0]["created_at"][:10] if evs else None,
                "last": evs[-1]["created_at"][:10] if evs else None}

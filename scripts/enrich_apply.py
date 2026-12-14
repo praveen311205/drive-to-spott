@@ -108,8 +108,11 @@ STAGE = {"Added to Job": "Sourced", "Moved to Longlist": "Sourced", "Moved to Ou
          "Marked as Yes": "Shortlisted", "Pitched": "Pitched", "Submitted": "Submitted", "Moved to Submitted": "Submitted",
          "Moved to Interview": "Client interview", "Moved to Client Interview": "Client interview", "1st Client Interview": "Client interview",
          "Moved to Offer": "Offer", "Placed": "Placed", "Hired": "Placed", "Moved to Hired": "Placed", "Moved to Rejected": "Rejected", "Rejected": "Rejected"}
+# Candidates whose pipeline history must never be written back (removed at Praveen's request, 2026-12-14).
+NO_HISTORY = {"01a211d8-5321-7126-ab59-050a85907256"}
 def processes(cid, r):
     out = []
+    if cid in NO_HISTORY: return out
     for h in pipes.get(cid, []):
         st = STAGE.get(h["stage_reached"], h["stage_reached"])
         out.append({"client": h["client"] or "?", "role": h["role"] or "", "stage_reached": st,
