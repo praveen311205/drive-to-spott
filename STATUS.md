@@ -101,3 +101,10 @@
 - LinkedIn sync (approved): 26 candidates' work history updated from LinkedIn (old Spott job ended at LinkedIn's
   date, newer jobs added); LinkedIn links fixed for Dennis Heiken, Benedikt Beyer, John M. Ward. Karl Pairault, Daniel
   Schröder (no dates) and 8 not-found left as is. Log state/linkedin_sync_log.jsonl; review file state/review/linkedin_company_check.csv.
+
+## 2026-12-14 – Loxo gap: 27 same-name people merged
+- All 27 Loxo 'name_match_check' people confirmed as the same person as their Spott record (company/title/LinkedIn/notes;
+  Henri Bekeris checked on LinkedIn). scripts/loxo_namematch.py: added missing emails/phones/LinkedIn on 16 records,
+  29 full-text Loxo notes (deduped against existing), 1 CV (Nicolas Ménier). 3 new pipeline entries via loxo_jobs.py
+  (2 others already existed). Logs: state/loxo/namematch_log.jsonl, import_log_namematch.jsonl.
+- Loxo still not in Spott: 249 'check with Navin' (all last active 2024), 25 contacts without a Loxo company, email history.
