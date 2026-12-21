@@ -117,3 +117,8 @@
   live searches (e.g. Light "Account Executive" next to the live Light AE / Senior AE (London) role). Name only; stage,
   team and applications unchanged. Log: state/loxo/jobs_rename_log.jsonl. Live jobs untouched. The 3 remaining Loxo
   placements (Moritz Krah, Alice Meier, Natalie Schleiz) are left for Praveen and Nav to decide.
+- 2026-12-21: Praveen's Company-mismatch decisions (tab 2, 50 rows): 38 already matched Spott; 3 "can't verify" left;
+  applied from LinkedIn: Jhovany Rodriguez → Predictice (Oct 2026) + LinkedIn /in/jhovany-r/, Pierre de Nanteuil →
+  Magnific (Nov 2026, Seismic ended Sep 2026), Karl Pairault "Leading FinTech" → Revolut. Waiting on job titles: Granit
+  Alaj (Aeon), Florian Heister (adjoe), Sandro Helmberger (DataGuard), Tristan Corpe (Visa), Isabella Tasiopoulou
+  (Dotlife). Daniel Schröder flagged: his Spott LinkedIn is a different Daniel Schröder. Log state/review_mismatch_2026-12-21.jsonl.
