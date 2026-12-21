@@ -129,3 +129,8 @@
   "dotlife" = Dotfile), Tristan Corpe (current Tink role → Visa) and Pierre de Nanteuil (Seismic ended Sep 2026).
   46 of 50 rows now match. Open: Granit Alaj (Aeon), Florian Heister (adjoe), Sandro Helmberger (DataGuard) need a job
   title; Daniel Schröder's LinkedIn points to a different person.
+- 2026-12-21: Company websites (tab 4) without Praveen/Nav: 30 confirmed by contacts' email domains + 80 verified by two
+  sources (LinkedIn company page + the site itself) written; 34 junk "crunchbase.com" values replaced or cleared (Regate
+  cleared: now Qonto). Dotfile is a Spott global company (locked). Left empty: 15 unverified (namesakes/no evidence) and
+  the 7 demo companies. Flags: RIOT record is a Brazilian agency (likely wrong company); Najar/Welii and
+  Arrakis/Arrakis Technologies look like duplicates. Log state/websites_written.jsonl.
