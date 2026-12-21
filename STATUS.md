@@ -125,3 +125,7 @@
 - 2026-12-21: Corrected misheard company names in 24 notes of 16 candidates (97 replacements, verified), e.g. Yamida →
   jameda, Finoa → Fonoa, Tayah → Teya, Quist → Qwist, Accurate → AKUR8, Rionic → Reonic, Circle → CerQlar, Liquid →
   LIQID, Noxie → Nexi, Seralla → Serrala, Clarna → Klarna. Old text kept in state/note_company_spelling_2026-12-21.jsonl.
+- 2026-12-21 (cont.): full row-by-row check of tab 2 against Spott. Also aligned Isabella Tasiopoulou (Dotfile made current;
+  "dotlife" = Dotfile), Tristan Corpe (current Tink role → Visa) and Pierre de Nanteuil (Seismic ended Sep 2026).
+  46 of 50 rows now match. Open: Granit Alaj (Aeon), Florian Heister (adjoe), Sandro Helmberger (DataGuard) need a job
+  title; Daniel Schröder's LinkedIn points to a different person.
