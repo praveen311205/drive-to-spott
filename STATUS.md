@@ -134,3 +134,15 @@
   cleared: now Qonto). Dotfile is a Spott global company (locked). Left empty: 15 unverified (namesakes/no evidence) and
   the 7 demo companies. Flags: RIOT record is a Brazilian agency (likely wrong company); Najar/Welii and
   Arrakis/Arrakis Technologies look like duplicates. Log state/websites_written.jsonl.
+
+## 2026-12-23 — Gaps filled from Loxo and CVs; Drive CV check
+- `scripts/fill_gaps.py`: only adds a value where Spott has none; never replaces anything.
+  - Locations: 356 added. Current job: 333 added as a work experience, marked "From Loxo (record last updated …); dates unknown". LinkedIn: 8 added. Phone: 1 added.
+  - 5 Loxo emails not added: each already belongs to another Spott record, so these are probably duplicate records (Hoyar, Tuanui Tipene, Soujanya Priya Kandula, Arnaud Maisonneuve, Ellison Elias).
+  - CV phone numbers are not used. PDF text runs digits together: 14 bad numbers were added, then removed. All 14 records were checked and match their original numbers.
+  - 62 CV-vs-Spott LinkedIn/email differences are listed only, in state/review/contact_differences.csv. Nothing was changed.
+- Drive CV folder, file by file against the file names attached in Spott:
+  - Current CVs: 565 of 566 attached. The one missing, "Dennis Gotz", is a Metaview call note for a non-GTM freelancer and was skipped on purpose.
+  - The "older than 2y" HOLD folder: 243 files not imported, as the runbook says.
+  - 5 Loxo CVs uploaded to Drive on 25 Nov: 2 were already attached; 3 have now been attached (Karl Sjöborg, Mats Ögren, Daniel Lübcke). Their contact details were already in Spott.
+- Loxo email activity: only 1 of the 772 Loxo people without an email has their own address in it (Timo Brouwer).
