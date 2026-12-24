@@ -146,3 +146,8 @@
   - The "older than 2y" HOLD folder: 243 files not imported, as the runbook says.
   - 5 Loxo CVs uploaded to Drive on 25 Nov: 2 were already attached; 3 have now been attached (Karl Sjöborg, Mats Ögren, Daniel Lübcke). Their contact details were already in Spott.
 - Loxo email activity: only 1 of the 772 Loxo people without an email has their own address in it (Timo Brouwer).
+
+## 2026-12-24 — Metaview → Spott ongoing sync
+- Spott's own Google Meet sync already attaches an AI summary note to the candidate for Nav's calls (source onlineMeeting), but only when the person is already in Spott.
+- `scripts/metaview_sync.py` + `METAVIEW_SYNC.md`: a daily scheduled run checks the last 10 days of Metaview candidate calls. It adds a note only where Spott has none from that day, and flags anyone not in Spott. It never creates records.
+- First check (calls since the 23 Nov export): 9 calls, 8 already on their records, 1 not in Spott: Sarath (Juicebox Integral project, stage "Interested").
