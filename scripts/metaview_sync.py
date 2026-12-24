@@ -9,7 +9,9 @@
   post NOTES.json    NOTES.json = [{"conv": id, "lines": ["…", …]}]: posts one note per call on the matched candidate,
                      titled "YYYY-MM-DD – Metaview", 3–5 lines plus the recording link. Re-checks for an existing note first.
 
-Never creates candidates, applications, placements or list entries; unmatched calls are only reported.
+  create NEW.json    Creates candidates for unmatched calls that have an email and a full name (see METAVIEW_SYNC.md).
+
+Never creates applications, placements or list entries.
 Needs the Spott key (api.gospott.com) and Metaview key (mcp.metaview.ai) as network secrets.
 """
 import html, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
@@ -28,7 +30,9 @@ def call(m, p, b=None):
             r = urllib.request.Request("https://api.gospott.com" + p, method=m, data=json.dumps(b).encode() if b is not None else None,
                                        headers={"x-api-key": "proxy-injected", "Content-Type": "application/json"})
             x = urllib.request.urlopen(r, timeout=90).read()
-            return json.loads(x) if x[:1] in (b"{", b"[") else {}
+            if x[:1] in (b"{", b"["): return json.loads(x)
+            m = re.search(rb"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", x)   # POST /candidates answers with a bare id
+            return {"id": m.group(0).decode()} if m else {}
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503, 504) and a < 5: time.sleep(2 ** a + 1); continue
             raise
@@ -139,6 +143,38 @@ def post(path):
         print("noted:", r["name"], r["date"])
 
 
+NAVIN = "user_3LKSME63LBqHEQAVSj1tyQJCgyf"
+
+
+def create(path):
+    """NEW.json = [{"conv": id, "first": "…", "last": "…", "linkedin": "https://www.linkedin.com/in/…" or null}]
+    Creates a candidate (owner Navin) for an unmatched call that has an email, after re-checking email/LinkedIn/name.
+    Never adds anyone to a job, list or pipeline."""
+    rows = {r["conv"]: r for r in json.load(open(os.path.join(OUT, "plan.json")))}
+    by_email, by_li, by_name = spott_index()
+    log = open(os.path.join(OUT, "created_log.jsonl"), "a")
+    for item in json.load(open(path)):
+        r = rows[str(item["conv"])]; first, last = (item.get("first") or "").strip(), (item.get("last") or "").strip()
+        li = slug(item.get("linkedin")); email = (r["emails"] or [None])[0]
+        if r["candidate_id"] or not email or not first or not last:
+            print("not created (already matched, or no email / full name):", r["name"], r["emails"]); continue
+        dup = next((by_email[e] for e in r["emails"] if e in by_email), None) or (by_li.get(li) if li else None) \
+            or (next(iter(by_name[" ".join(norm(first + " " + last))])) if len(by_name.get(" ".join(norm(first + " " + last)), ())) == 1 else None)
+        if dup: print("already in Spott:", first, last, dup); continue
+        body = {"firstName": first, "lastName": last, "mainContact": {"userId": NAVIN},
+                "emails": [{"email": e, "purpose": "personal", "isPrimary": i == 0} for i, e in enumerate(r["emails"][:3])]}
+        if li: body["socialMedia"] = [{"url": f"https://www.linkedin.com/in/{li}", "type": "LINKEDIN", "isPrimary": True}]
+        cid = call("POST", "/candidates", body).get("id")
+        if not cid:   # response unreadable: find it by email rather than risk a second record
+            time.sleep(5); cid = spott_index()[0].get(email)
+        r["candidate_id"] = cid
+        log.write(json.dumps({"conv": r["conv"], "candidate_id": cid, "name": f"{first} {last}", "email": email,
+                              "at": datetime.now(timezone.utc).isoformat()}) + "\n")
+        print("created:", first, last, email, cid)
+    json.dump(list(rows.values()), open(os.path.join(OUT, "plan.json"), "w"), indent=1, ensure_ascii=False)
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "post": post(sys.argv[2])
+    elif len(sys.argv) > 1 and sys.argv[1] == "create": create(sys.argv[2])
     else: plan(int(sys.argv[2]) if len(sys.argv) > 2 else 10)

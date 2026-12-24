@@ -151,3 +151,5 @@
 - Spott's own Google Meet sync already attaches an AI summary note to the candidate for Nav's calls (source onlineMeeting), but only when the person is already in Spott.
 - `scripts/metaview_sync.py` + `METAVIEW_SYNC.md`: a daily scheduled run checks the last 10 days of Metaview candidate calls. It adds a note only where Spott has none from that day, and flags anyone not in Spott. It never creates records.
 - First check (calls since the 23 Nov export): 9 calls, 8 already on their records, 1 not in Spott: Sarath (Juicebox Integral project, stage "Interested").
+- 2026-12-24: Sarath M (sarathmsalim@gmail.com, linkedin.com/in/sarathms97) was created at Praveen's request: Paris, NVIDIA (contract via Dassault Systèmes), owner Navin, on the Integral Founding Deployment Strategist job at Long List. Spott's meeting note attached itself once the record existed.
+- The daily sync now also creates candidates for unmatched calls that have an email and a full name. It never adds anyone to jobs or lists.
